@@ -1,255 +1,138 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
-  <meta charset="UTF-8">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>Product Landing Page</title>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CARINO85 - Product Landing Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
   <style>
-
-    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
-
-    header, footer { background: #333; color: #fff; text-align: center; padding: 1em 0; }
-
-    nav a { color: #fff; margin: 0 15px; text-decoration: none; }
-
-    .hero {
-
-      background: #f4f4f4;
-
-      text-align: center;
-
-      padding: 50px 20px;
-
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    .columns {
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #fdfbfb, #ebedee);
+      color: #333;
+    }
 
-      display: flex;
-
-      flex-wrap: wrap;
-
-      justify-content: space-around;
-
+    header {
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      color: white;
       padding: 40px 20px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
 
-      background: #fff;
+    header h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+    }
 
+    header p {
+      font-size: 1.2em;
+      font-weight: 300;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 40px 20px;
+      gap: 40px;
     }
 
     .column {
-
-      flex: 1 1 300px;
-
-      max-width: 300px;
-
-      margin: 20px;
-
-      text-align: center;
-
+      flex: 1;
+      max-width: 500px;
+      min-width: 300px;
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+      transition: transform 0.3s ease;
     }
-
-    .column img {
-
+    .column:hover {
+      transform: translateY(-5px);
+    }
+    .product-img {
       width: 100%;
-
-      height: auto;
-
-      border-radius: 8px;
-
+      border-radius: 15px;
+      object-fit: cover;
+    }
+    h2 {
+      font-size: 2em;
+      color: #0078FF;
+      margin-bottom: 15px;
     }
 
-    .cta-button {
-
-      padding: 10px 20px;
-
-      font-size: 18px;
-
-      background: #007BFF;
-
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    ul li {
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 1.1em;
+    }
+    .button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 30px;
+      background: #0078FF;
       color: white;
-
-      border: none;
-
-      cursor: pointer;
-
-    }
-
-    footer { font-size: 14px; }
-
-  </style>
-
-</head>
-
-<body>
-
-
-
-  <header>
-
-    <h1>MyProduct</h1>
-
-    <nav>
-
-      <a href="#features">Features</a>
-
-      <a href="#pricing">Pricing</a>
-
-      <a href="#contact">Contact</a>
-
-    </nav>
-
-  </header>
-
-
-
-  <section class="hero">
-
-    <h2>Your solution to everything</h2>
-
-    <p>Discover the future of simplicity with our all-in-one product.</p>
-
-    <button class="cta-button">Buy Now</button>
-
-  </section>
-
-
-
-  <section id="features" class="columns">
-
-    <div class="column">
-
-      <img src="https://via.placeholder.com/300x200" alt="Feature 1">
-
-      <h3>Fast Setup</h3>
-
-      <p>Get started quickly with minimal setup required.</p>
-
-    </div>
-
-    <div class="column">
-
-      <img src="https://via.placeholder.com/300x200" alt="Feature 2">
-
-      <h3>Secure</h3>
-
-      <p>Top-level security ensures your data is always protected.</p>
-
-    </div>
-
-    <div class="column">
-
-      <img src="https://via.placeholder.com/300x200" alt="Feature 3">
-
-      <h3>Scalable</h3>
-
-      <p>Our product grows with your needs and business.</p>
-
-    </div>
-
-  </section>
-
-
-
-  <footer>
-
-    &copy; 2025 MyProduct Inc. | Contact us: info@myproduct.com
-
-  </footer>
-
-
-
-</body>
-
-</html>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Product Landing Page</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
-    header, footer { background: #333; color: #fff; text-align: center; padding: 1em 0; }
-    nav a { color: #fff; margin: 0 15px; text-decoration: none; }
-    .hero {
-      background: #f4f4f4;
-      text-align: center;
-      padding: 50px 20px;
-    }
-    .columns {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-around;
-      padding: 40px 20px;
-      background: #fff;
-    }
-    .column {
-      flex: 1 1 300px;
-      max-width: 300px;
-      margin: 20px;
-      text-align: center;
-    }
-    .column img {
-      width: 100%;
-      height: auto;
+      font-weight: 500;
+      font-size: 1em;
       border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.3s ease;
     }
-    .cta-button {
-      padding: 10px 20px;
-      font-size: 18px;
-      background: #007BFF;
+    .button:hover {
+      background: #005fcc;
+    }
+    footer {
+      background: #20232a;
       color: white;
-      border: none;
-      cursor: pointer;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
     }
-    footer { font-size: 14px; }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
   </style>
 </head>
 <body>
-
   <header>
-    <h1>MyProduct</h1>
-    <nav>
-      <a href="#features">Features</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <h1> CARINO85</h1>
+    <p>Experience sound like never before — wireless, sleek, and powerful.</p>
   </header>
-
-  <section class="hero">
-    <h2>Your solution to everything</h2>
-    <p>Discover the future of simplicity with our all-in-one product.</p>
-    <button class="cta-button">Buy Now</button>
-  </section>
-
-  <section id="features" class="columns">
+  <div class="container">
+    <!-- Image Column -->
     <div class="column">
-      <img src="https://via.placeholder.com/300x200" alt="Feature 1">
-      <h3>Fast Setup</h3>
-      <p>Get started quickly with minimal setup required.</p>
+      <img src="product.jpg" alt=" CARINO85" class="product-img" />
     </div>
+    <!-- Info Column -->
     <div class="column">
-      <img src="https://via.placeholder.com/300x200" alt="Feature 2">
-      <h3>Secure</h3>
-      <p>Top-level security ensures your data is always protected.</p>
+      <h2>Key Features</h2>
+      <ul>
+        <li>Crystal-clear audio with noise cancellation</li>
+        <li>40-hour battery life with fast charging</li>
+        <li>Bluetooth 5.3 connectivity</li>
+        <li>Water-resistant and sweat-proof design</li>
+        <li>Touch controls & voice assistant</li>
+      </ul>
+      <a href="#" class="button">Order Now</a>
     </div>
-    <div class="column">
-      <img src="https://via.placeholder.com/300x200" alt="Feature 3">
-      <h3>Scalable</h3>
-      <p>Our product grows with your needs and business.</p>
-    </div>
-  </section>
-
+  </div>
   <footer>
-    &copy; 2025 MyProduct Inc. | Contact us: info@myproduct.com
+    <p>&copy; 2025 CARINOTech Audio. All rights reserved.</p>
   </footer>
-
 </body>
 </html>
