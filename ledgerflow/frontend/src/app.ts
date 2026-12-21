@@ -9,9 +9,9 @@ type Entry = {id?:number; description:string; amount:number; type:'INCOME'|'EXPE
  <header><div class="brand">◈ LedgerFlow</div><span>Personal finance workspace</span></header>
  <main><div class="eyebrow">FINANCE DASHBOARD</div><h1>Transaction overview</h1>
  <p class="muted">Track income and expenses in one place.</p>
- <section class="cards"><article><small>Balance</small><strong>{{income-expenses | currency}}</strong></article>
- <article><small>Income</small><strong class="positive">{{income | currency}}</strong></article>
- <article><small>Expenses</small><strong class="negative">{{expenses | currency}}</strong></article></section>
+ <section class="cards"><article><small>Balance</small><strong>{{income-expenses | currency:'INR'}}</strong></article>
+ <article><small>Income</small><strong class="positive">{{income | currency:'INR'}}</strong></article>
+ <article><small>Expenses</small><strong class="negative">{{expenses | currency:'INR'}}</strong></article></section>
  <section class="panel"><h2>{{editing ? 'Edit transaction' : 'New transaction'}}</h2>
  <form (ngSubmit)="save()" #form="ngForm">
  <label>Description<input name="description" [(ngModel)]="draft.description" required></label>
@@ -27,14 +27,14 @@ type Entry = {id?:number; description:string; amount:number; type:'INCOME'|'EXPE
  <p role="alert" *ngIf="error">{{error}}</p>
  <p class="muted" *ngIf="!visible.length">No transactions to display.</p>
  <div class="table"><table *ngIf="visible.length"><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Type</th><th>Amount</th><th>Actions</th></tr></thead>
- <tbody><tr *ngFor="let e of visible"><td>{{e.date}}</td><td>{{e.description}}</td><td>{{e.category}}</td><td>{{e.type}}</td><td>{{e.amount | currency}}</td>
+ <tbody><tr *ngFor="let e of visible"><td>{{e.date}}</td><td>{{e.description}}</td><td>{{e.category}}</td><td>{{e.type}}</td><td>{{e.amount | currency:'INR'}}</td>
  <td><button class="secondary" (click)="edit(e)">Edit</button> <button class="secondary" (click)="remove(e)">Delete</button></td></tr></tbody></table></div>
  </section></main>`
 })
 export class App implements OnInit {
  entries:Entry[]=[]; draft=this.blank(); editing:number|undefined; filter='ALL'; error='';
  constructor(private http:HttpClient) {}
- blank():Entry { return {description:'',amount:0,type:'EXPENSE',date:new Date().toLocaleDateString('en-CA'),category:''}; }
+ blank():Entry { return {description:'',amount:0,type:'EXPENSE',date:new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),category:''}; }
  ngOnInit() { this.load(); }
  get income(){return this.entries.filter(e=>e.type==='INCOME').reduce((s,e)=>s+Number(e.amount),0);}
  get expenses(){return this.entries.filter(e=>e.type==='EXPENSE').reduce((s,e)=>s+Number(e.amount),0);}
